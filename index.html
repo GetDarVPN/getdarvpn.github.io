@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GetDarVPN | Настройка</title>
+    <style>
+        :root {
+            --bg-color: #0f172a; /* Глубокий синий (Slate 900) */
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --accent-primary: #6366f1; /* Индиго */
+            --accent-secondary: #8b5cf6; /* Фиолетовый */
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.15) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            -webkit-tap-highlight-color: transparent;
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+        }
+
+        /* Шапка и логотип */
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+            margin-top: 10px;
+        }
+
+        .logo-container {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+        }
+
+        .logo-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            /* Если картинки нет, сработает fallback фон лого-контейнера */
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(to right, #fff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 0.5px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #e2e8f0;
+        }
+
+        .section-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        /* Главные кнопки */
+        .main-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            color: var(--text-main);
+            border: 1px solid var(--card-border);
+            padding: 16px;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-bottom: 20px;
+        }
+
+        .main-btn:active {
+            transform: scale(0.98);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .btn-telegram {
+            background: rgba(56, 189, 248, 0.1);
+            border-color: rgba(56, 189, 248, 0.2);
+            color: #38bdf8;
+            margin-bottom: 30px;
+        }
+
+        .btn-copy {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border: none;
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+            margin-bottom: 35px;
+        }
+
+        /* Карточки приложений */
+        .app-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            padding: 16px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .app-card:active {
+            transform: translateY(2px);
+        }
+
+        .app-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .app-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #fff;
+            font-size: 16px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .app-icon.streisand { background: linear-gradient(135deg, #10b981, #059669); }
+        .app-icon.v2ray { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+        .app-icon.happ { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        .app-icon.pc { background: linear-gradient(135deg, #64748b, #475569); }
+
+        .app-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 4px;
+        }
+
+        .app-hint {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .app-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        /* Кнопки действий внутри карточек */
+        .action-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-add {
+            background: rgba(99, 102, 241, 0.15);
+            color: #818cf8;
+        }
+
+        .btn-add:active {
+            background: rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-dl {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+        }
+
+        .btn-dl:active {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-text {
+            width: auto;
+            padding: 0 20px;
+            font-size: 14px;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+        }
+
+        /* Всплывающее уведомление */
+        .toast {
+            position: fixed;
+            bottom: -80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #fff;
+            color: #0f172a;
+            padding: 14px 24px;
+            border-radius: 100px;
+            font-weight: 700;
+            font-size: 14px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toast.show {
+            bottom: 40px;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <div class="logo-container">
+                <img src="getdar_logo.png" alt="GetDarVPN" class="logo-img" onerror="this.style.display='none'">
+            </div>
+            <h1>GetDarVPN</h1>
+        </div>
+
+        <a href="tg://proxy?server=89.22.238.158&port=8443&secret=eef1c8567158866164286753a812822180646c2e676f6f676c652e636f6d" class="main-btn btn-telegram">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2L2 10.5l6.5 2 11-7-8 8v4.5l3.5-3.5 5.5 5 1.5-12.5z"/></svg>
+            Не грузит Telegram? Жми сюда
+        </a>
+
+        <h2 class="section-title">Ваш ключ доступа</h2>
+        <p class="section-desc">Скопируйте уникальный ключ-конфигурацию, чтобы добавить его в приложение.</p>
+
+        <button class="main-btn btn-copy" onclick="copyKey()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            Скопировать ключ
+        </button>
+
+        <h2 class="section-title" id="os-title">Приложения для установки</h2>
+
+        <div id="os-ios" style="display: none;">
+            <div class="app-card">
+                <div class="app-info">
+                    <div class="app-icon streisand">S</div>
+                    <div>
+                        <div class="app-name">Streisand</div>
+                        <div class="app-hint">Автоматический импорт</div>
+                    </div>
+                </div>
+                <div class="app-actions">
+                    <a id="btn-streisand" href="#" class="action-btn btn-add">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    </a>
+                    <a href="https://apps.apple.com/us/app/streisand/id6450534064" target="_blank" class="action-btn btn-dl">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="app-card">
+                <div class="app-info">
+                    <div class="app-icon v2ray">V2</div>
+                    <div>
+                        <div class="app-name">v2RayTun</div>
+                        <div class="app-hint">Надежный выбор</div>
+                    </div>
+                </div>
+                <div class="app-actions">
+                    <a id="btn-v2raytun-ios" href="#" class="action-btn btn-add">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    </a>
+                    <a href="https://apps.apple.com/us/app/v2raytun/id6476628951" target="_blank" class="action-btn btn-dl">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div id="os-android" style="display: none;">
+            <div class="app-card">
+                <div class="app-info">
+                    <div class="app-icon v2ray" style="font-size: 14px;">vNG</div>
+                    <div>
+                        <div class="app-name">v2rayNG</div>
+                        <div class="app-hint">Классика для Android</div>
+                    </div>
+                </div>
+                <div class="app-actions">
+                    <a id="btn-v2rayng" href="#" class="action-btn btn-add">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    </a>
+                    <a href="https://play.google.com/store/apps/details?id=com.v2ray.ang" target="_blank" class="action-btn btn-dl">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="app-card">
+                <div class="app-info">
+                    <div class="app-icon happ">HP</div>
+                    <div>
+                        <div class="app-name">HAPP</div>
+                        <div class="app-hint">Простой интерфейс</div>
+                    </div>
+                </div>
+                <div class="app-actions">
+                    <a id="btn-happ" href="#" class="action-btn btn-add">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    </a>
+                    <a href="https://play.google.com/store/apps/details?id=com.happ.vpn" target="_blank" class="action-btn btn-dl">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div id="os-pc" style="display: none;">
+            <div class="app-card">
+                <div class="app-info">
+                    <div class="app-icon pc">V2</div>
+                    <div>
+                        <div class="app-name">v2RayTun (ПК)</div>
+                        <div class="app-hint">Клиент для Windows</div>
+                    </div>
+                </div>
+                <div class="app-actions">
+                    <a href="https://github.com/mdf45/v2raytun/releases" target="_blank" class="action-btn btn-text">Скачать</a>
+                </div>
+            </div>
+            <p class="section-desc" style="text-align: center; margin-top: 20px;">Для подключения с ПК скопируйте ключ выше и импортируйте его в скачанное приложение.</p>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        Ключ скопирован!
+    </div>
+
+    <script>
+        // --- Техническая логика (полностью идентична конкуренту) ---
+        var params = new URLSearchParams(window.location.search);
+        var key = "";
+
+        // Декодирование ключа из Base64 параметра data
+        if (params.has('data')) {
+            try {
+                key = decodeURIComponent(escape(atob(params.get('data'))));
+            } catch (e) {
+                console.error("Ошибка расшифровки", e);
+                key = params.get('data'); 
+            }
+        } else if (params.has('key')) {
+            key = params.get('key');
+        }
+
+        key = key.trim();
+
+        // Распределение ссылок по кнопкам
+        if (key) {
+            var cleanKey = key.replace("/?", "?");
+            
+            // Ссылки для iOS
+            if(document.getElementById('btn-streisand')) document.getElementById('btn-streisand').href = "streisand://import/" + cleanKey;
+            if(document.getElementById('btn-v2raytun-ios')) document.getElementById('btn-v2raytun-ios').href = "v2raytun://import/" + cleanKey;
+            
+            // Ссылки для Android
+            if(document.getElementById('btn-v2rayng')) document.getElementById('btn-v2rayng').href = cleanKey;
+            if(document.getElementById('btn-happ')) document.getElementById('btn-happ').href = cleanKey;
+        }
+
+        // --- Умное определение устройства ---
+        var userAgent = navigator.userAgent || navigator.vendor || window.opera;
+
+        if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
+            // iOS
+            document.getElementById('os-ios').style.display = 'block';
+            document.getElementById('os-title').innerText = "Рекомендуем для iPhone / iPad:";
+        } else if (/android/i.test(userAgent)) {
+            // Android
+            document.getElementById('os-android').style.display = 'block';
+            document.getElementById('os-title').innerText = "Рекомендуем для Android:";
+        } else {
+            // PC
+            document.getElementById('os-pc').style.display = 'block';
+            document.getElementById('os-title').innerText = "Рекомендуем для ПК:";
+        }
+
+        // --- Функция кнопки "Скопировать" ---
+        function copyKey() {
+            if (!key) return;
+            var tempInput = document.createElement("input");
+            tempInput.value = key;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            tempInput.setSelectionRange(0, 99999); // Для мобильных браузеров
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+
+            // Показ красивого уведомления
+            var toast = document.getElementById('toast');
+            toast.classList.add('show');
+            setTimeout(function() {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
